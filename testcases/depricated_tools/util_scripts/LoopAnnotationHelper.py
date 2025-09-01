@@ -121,10 +121,13 @@ def parse_source_loop_annotations(s_loops: Annotations, s_file: str, s_func: str
     func_loops_cmd = \
         "sed -n '{},{}p' {} | nl -ba -v{} | grep '_Pragma'".format(
             f_start, f_end, s_file, f_start)
-    p_list = [line.split('\t'.encode('utf-8'), maxsplit=1)
-              for line
-              in subprocess.check_output(func_loops_cmd,
-                                         shell=True).splitlines()]
+    try:
+        p_list = [line.split('\t'.encode('utf-8'), maxsplit=1)
+                for line
+                in subprocess.check_output(func_loops_cmd,
+                                            shell=True).splitlines()]
+    except:
+        p_list=[]
     # pprint(p_list)
     for pragma in p_list:
         # print(pragma)
@@ -196,10 +199,26 @@ def get_loop_bounds() -> int:
                 source_loops, source_file, source_func)
             source_loop_data = source_loops.get_loops(source_file, source_func)
             if len(llvmta_loop_data) != len(source_loop_data):
-                print("LLVMTA Loops and Annotations don't match. Please check")
-                # pprint(llvmta_loop_data)
-                # pprint(source_loop_data)
-                return 1
+                #print("LLVMTA Loops and Annotations don't match. Please check")
+                #print(llvmta_loop_data)
+                #print(source_loop_data)
+                #print("Trying to line match")
+                for slid in source_loop_data:
+                    canidate_llid={}
+                    for llid in sorted(llvmta_loop_data):
+                        dist=abs(llid[1]-slid[1])
+                        if(llvmta_loop_data[llid]==-1):
+                            canidate_llid[dist]=llid
+                    llid=canidate_llid[min(canidate_llid.keys())]
+                    #print(f"matching loop l:{llid[1]} witch annotation l:{slid[1]}")
+                    llvmta_loop_data[llid] = source_loop_data[slid]
+
+                for llid in sorted(llvmta_loop_data):
+                    if llvmta_loop_data[llid] == -1:
+                        print(f"loopbound for loop {source_file}:{source_func}:l{llid[1]} not found")
+                
+                continue
+
             for lid, s_lid in zip(sorted(llvmta_loop_data), sorted(source_loop_data)):
                 if llvmta_loop_data[lid] == -1:
                     llvmta_loop_data[lid] = source_loop_data[s_lid]
@@ -217,7 +236,8 @@ def write_loop_bounds(annot_file: str, output_file: str):
             split_data = line.split('|')
             split_data[-1] = str(LLVMTA_LOOPS.get_loop_bound(sfile,
                                                              sfunc, (int(sbb), int(sline))))
-            out.write("|".join(split_data) + '\n')
+            if(split_data[-1]!="-1"):
+                out.write("|".join(split_data) + '\n')
 
 
 def base_case_main(unknown_loops_file: str, testdir: str, output_file: str) -> int:

@@ -1,0 +1,394 @@
+{
+    "enable": true,
+    "dtrees": {
+        "enable": true,
+        "standardnativerf": {
+            "enable": true,
+            "path": "../Benchmarks/dtrees/standardnativerf",
+            "code_files": [
+                "../Benchmarks/dtrees/standardnativerf/StandardNativeTree.c"
+            ]
+        },
+        "naivenativerf": {
+            "enable": true,
+            "path": "../Benchmarks/dtrees/naivenativerf",
+            "code_files": [
+                "../Benchmarks/dtrees/naivenativerf/NaiveNativeTree.c"
+            ]
+        },
+        "naivenative": {
+            "enable": true,
+            "path": "../Benchmarks/dtrees/naivenative",
+            "code_files": [
+                "../Benchmarks/dtrees/naivenative/NaiveNativeTree.c"
+            ]
+        },
+        "standardif": {
+            "enable": false,
+            "path": "../Benchmarks/dtrees/standardif",
+            "code_files": [
+                "../Benchmarks/dtrees/standardif/StandardIfTree.c"
+            ]
+        },
+        "standardnative": {
+            "enable": true,
+            "path": "../Benchmarks/dtrees/standardnative",
+            "code_files": [
+                "../Benchmarks/dtrees/standardnative/StandardNativeTree.c"
+            ]
+        },
+        "standardifrf": {
+            "enable": false,
+            "path": "../Benchmarks/dtrees/standardifrf",
+            "code_files": [
+                "../Benchmarks/dtrees/standardifrf/StandardIfTree.c"
+            ]
+        }
+    },
+    "diverse": {
+        "enable": true,
+        "virtualFunctionCall": {
+            "enable": false,
+            "path": "../Benchmarks/diverse/virtualFunctionCall",
+            "code_files": ["../Benchmarks/diverse/virtualFunctionCall/virtualFunctionCall.cpp"]
+        },
+        "parameterpassing": {
+            "enable": true,
+            "path": "../Benchmarks/diverse/parameterpassing",
+            "code_files": [
+                "../Benchmarks/diverse/parameterpassing/parameterpassing.c"
+            ]
+        },
+        "writeback": {
+            "enable": true,
+            "too_many_writebacks": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/writeback/too_many_writebacks",
+                "code_files": [
+                    "../Benchmarks/diverse/writeback/too_many_writebacks/too_many_writebacks.c"
+                ]
+            },
+            "complex_if_pattern": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/writeback/complex_if_pattern",
+                "code_files": [
+                    "../Benchmarks/diverse/writeback/complex_if_pattern/complex_if_pattern.c"
+                ]
+            },
+            "different_bounds": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/writeback/different_bounds",
+                "code_files": [
+                    "../Benchmarks/diverse/writeback/different_bounds/different_bounds.c"
+                ]
+            },
+            "simple_dirtiness": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/writeback/simple_dirtiness",
+                "code_files": [
+                    "../Benchmarks/diverse/writeback/simple_dirtiness/simple_dirtiness.c"
+                ]
+            }
+        },
+        "floatingpointminimal": {
+            "enable": true,
+            "path": "../Benchmarks/diverse/floatingpointminimal",
+            "code_files": [
+                "../Benchmarks/diverse/floatingpointminimal/floatingpointminimal.c"
+            ]
+        },
+        "persistence": {
+            "enable": true,
+            "cacheline_aligned_constraint": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/cacheline_aligned_constraint",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/cacheline_aligned_constraint/cacheline_aligned_constraint.c"
+                ]
+            },
+            "elewise": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/elewise",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/elewise/elewise.c"
+                ]
+            },
+            "minimal": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/minimal",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/minimal/minimal.c"
+                ]
+            },
+            "ds_persistent": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/ds_persistent",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/ds_persistent/ds_persistent.c"
+                ]
+            },
+            "persistent_despite_ds": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/persistent_despite_ds",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/persistent_despite_ds/persistent_despite_ds.c"
+                ]
+            },
+            "array_vs_entry": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/array_vs_entry",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/array_vs_entry/array_vs_entry.c"
+                ]
+            },
+            "minimalCall": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/minimalCall",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/minimalCall/minimalCall.c"
+                ]
+            },
+            "single_cacheline_ds": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/persistence/single_cacheline_ds",
+                "code_files": [
+                    "../Benchmarks/diverse/persistence/single_cacheline_ds/single_cacheline_ds.c"
+                ]
+            }
+        },
+        "stackarray": {
+            "enable": true,
+            "path": "../Benchmarks/diverse/stackarray",
+            "code_files": [
+                "../Benchmarks/diverse/stackarray/stackarray.c"
+            ]
+        },
+        "ctxsensloop": {
+            "enable": true,
+            "path": "../Benchmarks/diverse/ctxsensloop",
+            "code_files": [
+                "../Benchmarks/diverse/ctxsensloop/ParamDepLoopBound.c"
+            ]
+        },
+        "datastructure_cacheana": {
+            "enable": true,
+            "path": "../Benchmarks/diverse/datastructure_cacheana",
+            "code_files": [
+                "../Benchmarks/diverse/datastructure_cacheana/ds_analysis.c"
+            ]
+        },
+        "simpleSwitch": {
+            "enable": true,
+            "path": "../Benchmarks/diverse/simpleSwitch",
+            "code_files": [
+                "../Benchmarks/diverse/simpleSwitch/simpleSwitch.c"
+            ]
+        },
+        "loadStoreTests": {
+            "enable": true,
+            "singleLoad": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/loadStoreTests/singleLoad",
+                "code_files": [
+                    "../Benchmarks/diverse/loadStoreTests/singleLoad/singleLoad.c"
+                ]
+            },
+            "singleStore": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/loadStoreTests/singleStore",
+                "code_files": [
+                    "../Benchmarks/diverse/loadStoreTests/singleStore/singleStore.c"
+                ]
+            }
+        },
+        "predication": {
+            "enable": true,
+            "predicatedreturninline": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/predication/predicatedreturninline",
+                "code_files": [
+                    "../Benchmarks/diverse/predication/predicatedreturninline/predicatedreturninline.c"
+                ]
+            },
+            "predicatedreturn": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/predication/predicatedreturn",
+                "code_files": [
+                    "../Benchmarks/diverse/predication/predicatedreturn/predicatedreturn.c"
+                ]
+            },
+            "predicatedcall": {
+                "enable": true,
+                "path": "../Benchmarks/diverse/predication/predicatedcall",
+                "code_files": [
+                    "../Benchmarks/diverse/predication/predicatedcall/predicatedcall.c"
+                ]
+            }
+        },
+        "straightline": {
+            "enable": true,
+            "path": "../Benchmarks/diverse/straightline",
+            "code_files": [
+                "../Benchmarks/diverse/straightline/straightline.c"
+            ]
+        }
+    },
+    "callexamples": {
+        "enable": true,
+        "bugFailedIteration": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/bugFailedIteration",
+            "code_files": [
+                "../Benchmarks/callexamples/bugFailedIteration/bugFailedIteration.c"
+            ]
+        },
+        "callFromLoop": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/callFromLoop",
+            "code_files": [
+                "../Benchmarks/callexamples/callFromLoop/callFromLoop.c"
+            ]
+        },
+        "extLibCall": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/extLibCall",
+            "code_files": [
+                "../Benchmarks/callexamples/extLibCall/extLibCall.c"
+            ]
+        },
+        "computedCall": {
+            "enable": false,
+            "path": "../Benchmarks/callexamples/computedCall",
+            "code_files": ["../Benchmarks/callexamples/computedCall/computedCall.cpp"]
+        },
+        "valueReturn": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/valueReturn",
+            "code_files": [
+                "../Benchmarks/callexamples/valueReturn/valueReturn.c"
+            ]
+        },
+        "limitedCallString": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/limitedCallString",
+            "code_files": [
+                "../Benchmarks/callexamples/limitedCallString/limitedCallString.c"
+            ]
+        },
+        "bugMultipleCalls": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/bugMultipleCalls",
+            "code_files": [
+                "../Benchmarks/callexamples/bugMultipleCalls/bugMultipleCalls.c"
+            ]
+        },
+        "loadAdd": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/loadAdd",
+            "code_files": [
+                "../Benchmarks/callexamples/loadAdd/loadAdd.c"
+            ]
+        },
+        "add": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/add",
+            "code_files": [
+                "../Benchmarks/callexamples/add/add.c"
+            ]
+        },
+        "doubleCall": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/doubleCall",
+            "code_files": [
+                "../Benchmarks/callexamples/doubleCall/doubleCall.c"
+            ]
+        },
+        "singleCall": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/singleCall",
+            "code_files": [
+                "../Benchmarks/callexamples/singleCall/singlecall.c"
+            ]
+        },
+        "dependingIf": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/dependingIf",
+            "code_files": [
+                "../Benchmarks/callexamples/dependingIf/dependingIf.c"
+            ]
+        },
+        "minimalReturn": {
+            "enable": true,
+            "path": "../Benchmarks/callexamples/minimalReturn",
+            "code_files": [
+                "../Benchmarks/callexamples/minimalReturn/minimalReturn.c"
+            ]
+        }
+    },
+    "loopexamples": {
+        "enable": true,
+        "loopsinmultiplefunction": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/loopsinmultiplefunction",
+            "code_files": [
+                "../Benchmarks/loopexamples/loopsinmultiplefunction/loopsinmultiplefunction.c"
+            ]
+        },
+        "nested2": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/nested2",
+            "code_files": [
+                "../Benchmarks/loopexamples/nested2/nested2.c"
+            ]
+        },
+        "irreducible": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/irreducible",
+            "code_files": [
+                "../Benchmarks/loopexamples/irreducible/irreducible.c"
+            ]
+        },
+        "twoloopssamestart": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/twoloopssamestart",
+            "code_files": [
+                "../Benchmarks/loopexamples/twoloopssamestart/twoloopssamestart.c"
+            ]
+        },
+        "dowhile": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/dowhile",
+            "code_files": [
+                "../Benchmarks/loopexamples/dowhile/dowhile.c"
+            ]
+        },
+        "goto": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/goto",
+            "code_files": [
+                "../Benchmarks/loopexamples/goto/goto.c"
+            ]
+        },
+        "simplewhile": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/simplewhile",
+            "code_files": [
+                "../Benchmarks/loopexamples/simplewhile/simplewhile.c"
+            ]
+        },
+        "dowhile2": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/dowhile2",
+            "code_files": [
+                "../Benchmarks/loopexamples/dowhile2/dowhile2.c"
+            ]
+        },
+        "nested": {
+            "enable": true,
+            "path": "../Benchmarks/loopexamples/nested",
+            "code_files": [
+                "../Benchmarks/loopexamples/nested/nested.c"
+            ]
+        }
+    }
+}

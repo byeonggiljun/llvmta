@@ -1,0 +1,1180 @@
+{
+    "General": {
+        "description": "Options for compiler and test framework",
+        "options": {
+            "Isa": {
+                "type": "IsaType",
+                "cl_name": "llvmta-isa",
+                "description": "Choose the instruction set architecture of the processor",
+                "value": "riscv",
+                "default": "arm",
+                "possible_values": {
+                    "IsaType::ARM": {
+                        "cl_name": "arm",
+                        "description": "ARM"
+                    },
+                    "IsaType::RISCV": {
+                        "cl_name": "riscv",
+                        "description": "RISCV"
+                    }
+                }
+            },
+            "EnableOptimizations": {
+                "type": "bool",
+                "cl_name": "enable-optimisations",
+                "description": "Turns on compiler optimisations",
+                "value": "false",
+                "default": "false"
+            },
+            "DisableHardwareFloat": {
+                "type": "bool",
+                "cl_name": "disable-hard-floatingpoint",
+                "description": "Disables the use of hardware floating point instructions",
+                "value": "false",
+                "default": "false"
+            }
+        },
+        "bits": {},
+        "lists": {}
+    },
+    "LLVMTACat": {
+        "description": "0. LLVMTA General Options",
+        "options": {
+            "QuietMode": {
+                "type": "bool",
+                "cl_name": "ta-quiet",
+                "description": "Quiet mode: do not report on progress and do not dump detailed analysis information to files; should be used for performance measurements (default 'false')",
+                "value": "false",
+                "default": "false"
+            },
+            "DumpVcgGraph": {
+                "type": "bool",
+                "cl_name": "ta-dumpb-vcg-graph",
+                "description": "Dumps the StateGraph in .vcg format (default:.dot)",
+                "value": "false",
+                "default": "false"
+            },
+            "AnalysisEntryPoint": {
+                "type": "std::string",
+                "cl_name": "ta-analysis-entry-point",
+                "description": "The entry point for the analysis (default 'main')",
+                "value": "main",
+                "default": "main"
+            },
+            "CompAnaJointILP": {
+                "type": "bool",
+                "cl_name": "ta-compana-joint-ilp",
+                "description": "Enables the joint ILP mode for compositional analyses where applicable. Default is off (false)",
+                "value": "false",
+                "default": "false"
+            },
+            "InstrCachePersType": {
+                "type": "PersistenceType",
+                "cl_name": "ta-icache-persistence",
+                "description": "Choose the type of persistence analysis for the instruction cache (default 'none')",
+                "value": "conditionalmust",
+                "default": "none",
+                "possible_values": {
+                    "PersistenceType::NONE": {
+                        "cl_name": "none",
+                        "description": "No persistence analysis"
+                    },
+                    "PersistenceType::SETWISE": {
+                        "cl_name": "setwise",
+                        "description": "Set-wise conflict counting persistence analysis"
+                    },
+                    "PersistenceType::ELEWISE": {
+                        "cl_name": "elementwise",
+                        "description": "Element-wise conflict counting persistence analysis"
+                    },
+                    "PersistenceType::CONDMUST": {
+                        "cl_name": "conditionalmust",
+                        "description": "Conditional must persistence analysis"
+                    }
+                }
+            },
+            "DataCachePersType": {
+                "type": "PersistenceType",
+                "cl_name": "ta-dcache-persistence",
+                "description": "Choose the type of persistence analysis for the data cache (default 'none')",
+                "value": "conditionalmust",
+                "default": "none",
+                "possible_values": {
+                    "PersistenceType::NONE": {
+                        "cl_name": "none",
+                        "description": "No persistence analysis"
+                    },
+                    "PersistenceType::SETWISE": {
+                        "cl_name": "setwise",
+                        "description": "Set-wise conflict counting persistence analysis"
+                    },
+                    "PersistenceType::ELEWISE": {
+                        "cl_name": "elementwise",
+                        "description": "Element-wise conflict counting persistence analysis"
+                    },
+                    "PersistenceType::CONDMUST": {
+                        "cl_name": "conditionalmust",
+                        "description": "Conditional must persistence analysis"
+                    }
+                }
+            },
+            "UCBClever": {
+                "type": "bool",
+                "cl_name": "ta-ucb-clever",
+                "description": "Enables the clever UCB mode that handles spatial locality in a more precise way. (default false)",
+                "value": "false",
+                "default": "false"
+            },
+            "StrictMode": {
+                "type": "bool",
+                "cl_name": "ta-strict",
+                "description": "Enables the strict mode: assert when unknown situation arises (default true)",
+                "value": "false",
+                "default": "true"
+            },
+            "AnaInfoPol": {
+                "type": "AnaInfoPolicy",
+                "cl_name": "ta-anainfo-policy",
+                "description": "Choose the policy to store analysis information (default 'precompreq')",
+                "value": "precompreq",
+                "default": "precompreq",
+                "possible_values": {
+                    "AnaInfoPolicy::PRECOMPALL": {
+                        "cl_name": "precompall",
+                        "description": "Holds precomputed information at each program point"
+                    },
+                    "AnaInfoPolicy::PRECOMPREQ": {
+                        "cl_name": "precompreq",
+                        "description": "Holds precomputed information at required program points. Fast lookup while using less memory."
+                    },
+                    "AnaInfoPolicy::LOWMEM": {
+                        "cl_name": "lowmem",
+                        "description": "Holds information per basic-block, recomputation on the-fly - memory-saving"
+                    }
+                }
+            },
+            "CodeStartAddress": {
+                "type": "unsigned",
+                "cl_name": "ta-start-address-code",
+                "description": "The start address of the code section in the binary",
+                "value": "0x00800000",
+                "default": "0x00800000"
+            },
+            "InitialStackPointer": {
+                "type": "unsigned",
+                "cl_name": "ta-initial-stack-pointer",
+                "description": "The initial stack pointer when entry point is invoked (default 0x08000000)",
+                "value": "0x08000000",
+                "default": "0x08000000"
+            },
+            "InitialLinkRegister": {
+                "type": "unsigned",
+                "cl_name": "ta-initial-link-register",
+                "description": "The initial link register, i.e. where the final return target (default 0x00000000)",
+                "value": "0x00000000",
+                "default": "0x00000000"
+            },
+            "MuJoinEnabled": {
+                "type": "bool",
+                "cl_name": "ta-enable-muarchjoin",
+                "description": "Enable joining of similar microarchitectural states for efficiency (default true)",
+                "value": "true",
+                "default": "true"
+            },
+            "PathAnaType": {
+                "type": "PathAnalysisType",
+                "cl_name": "ta-pathana-type",
+                "description": "Choose the type of path analysis to run (default 'simpleilp')",
+                "value": "graphilp",
+                "default": "graphilp",
+                "possible_values": {
+                    "PathAnalysisType::SIMPLEILP": {
+                        "cl_name": "simpleilp",
+                        "description": "Simple ILP solution"
+                    },
+                    "PathAnalysisType::GRAPHILP": {
+                        "cl_name": "graphilp",
+                        "description": "Graph ILP solution (prediction file)"
+                    }
+                }
+            },
+            "LpSolver": {
+                "type": "LpSolverType",
+                "cl_name": "ta-lpsolver",
+                "description": "Choose the tool to solve the lp within the path analysis (default 'gurobi')",
+                "value": "lpsolve",
+                "default": "lpsolve",
+                "possible_values": {
+                    "LpSolverType::GUROBI": {
+                        "cl_name": "gurobi",
+                        "description": "Commercial Gurobi LP solver"
+                    },
+                    "LpSolverType::CPLEX": {
+                        "cl_name": "cplex",
+                        "description": "Commercial CPLEX LP solver"
+                    },
+                    "LpSolverType::LPSOLVE": {
+                        "cl_name": "lpsolve",
+                        "description": "Open-source lp_solve"
+                    }
+                }
+            },
+            "LpSolverEffort": {
+                "type": "LpSolverEffortType",
+                "cl_name": "ta-lpsolver-effort",
+                "description": "Choose which effort should be taken by the lp solver to reach an exact solution (default 'limited')",
+                "value": "limited",
+                "default": "limited",
+                "possible_values": {
+                    "LpSolverEffortType::MINIMAL": {
+                        "cl_name": "minimal",
+                        "description": "Solve with default MIPGAP"
+                    },
+                    "LpSolverEffortType::LIMITED": {
+                        "cl_name": "limited",
+                        "description": "Solve with default MIPGAP first, then try exact with time limit"
+                    },
+                    "LpSolverEffortType::MAXIMAL": {
+                        "cl_name": "maximal",
+                        "description": "Solve with MIPGAP of 0.0 without time limit"
+                    }
+                }
+            },
+            "CheckFixPoint": {
+                "type": "bool",
+                "cl_name": "ta-enable-fixpoint-checks",
+                "description": "Enable explicit fixpoint checks after each analysis run (default false)",
+                "value": "false",
+                "default": "false"
+            },
+            "OutputLoopAnnotationFile": {
+                "type": "bool",
+                "cl_name": "ta-output-unknown-loops",
+                "description": "Outputs a file 'LoopAnnotations.csv' which enables the user to annotate loop bounds himself (default false)",
+                "value": "true",
+                "default": "false"
+            },
+            "ExtFuncAnnotations": {
+                "type": "std::string",
+                "cl_name": "ta-extfunc-annotation-file",
+                "description": "Reads user-provided annotations for external functions from the given file (default: no file given)",
+                "value": "",
+                "default": ""
+            },
+            "OutputExtFuncAnnotationFile": {
+                "type": "bool",
+                "cl_name": "ta-output-unknown-extfuncs",
+                "description": "Outputs a template file 'ExtFuncAnnotations.csv' to provide annotations about external functions (default false)",
+                "value": "false",
+                "default": "false"
+            },
+            "RestartAfterExternal": {
+                "type": "bool",
+                "cl_name": "ta-restart-after-external",
+                "description": "Resume with empty microarchitectural state after external function call (default false)",
+                "value": "false",
+                "default": "false"
+            },
+            "PreemptiveExecution": {
+                "type": "bool",
+                "cl_name": "ta-preemptive",
+                "description": "Can the execution of the program under analysis be preempted? (default false)",
+                "value": "false",
+                "default": "false"
+            },
+            "PreemptionICacheBudget": {
+                "type": "unsigned",
+                "cl_name": "ta-preemption-icache-budget",
+                "description": "How many additional instruction cache misses can occur due to preemption? (default 0)",
+                "value": "0",
+                "default": "0"
+            },
+            "PreemptionDCacheBudget": {
+                "type": "unsigned",
+                "cl_name": "ta-preemption-dcache-budget",
+                "description": "How many additional data cache misses can occur due to preemption? (default 0)",
+                "value": "0",
+                "default": "0"
+            }
+        },
+        "bits": {
+            "CompAnaType": {
+                "type": "CompositionalAnalysisType",
+                "cl_name": "ta-comp-type",
+                "description": "Choose which caches are supposed to be analysed compositional.",
+                "value": "not defined",
+                "possible_values": {
+                    "CompositionalAnalysisType::ICACHE": {
+                        "cl_name": "icache",
+                        "description": "Instruction cache separated"
+                    },
+                    "CompositionalAnalysisType::DCACHE": {
+                        "cl_name": "dcache",
+                        "description": "Data cache separated"
+                    },
+                    "CompositionalAnalysisType::DRAMREFRESH": {
+                        "cl_name": "dramrefresh",
+                        "description": "DRAM refreshes separated"
+                    },
+                    "CompositionalAnalysisType::SHAREDBUSBLOCKING": {
+                        "cl_name": "sharedbusblocking",
+                        "description": "Blocking on the shared bus"
+                    }
+                }
+            },
+            "FollowLocalWorstType": {
+                "type": "LocalWorstCaseType",
+                "cl_name": "ta-follow-localwc",
+                "description": "Choose which local worst cases should be followed exclusively.",
+                "value": "not defined",
+                "possible_values": {
+                    "LocalWorstCaseType::ICMISS": {
+                        "cl_name": "icmiss",
+                        "description": "Instruction cache miss"
+                    },
+                    "LocalWorstCaseType::DCMISS": {
+                        "cl_name": "dcmiss",
+                        "description": "Data cache miss"
+                    },
+                    "LocalWorstCaseType::WRITEBACK": {
+                        "cl_name": "writeback",
+                        "description": "Writeback upon eviction of dirty line"
+                    },
+                    "LocalWorstCaseType::DRAMREFRESH": {
+                        "cl_name": "dramrefresh",
+                        "description": "DRAM refresh"
+                    },
+                    "LocalWorstCaseType::BUSBLOCKING": {
+                        "cl_name": "busblocking",
+                        "description": "Blocking cycles on the shared bus"
+                    }
+                }
+            },
+            "CRPDAnaType": {
+                "type": "CRPDAnalysisType",
+                "cl_name": "ta-crpdana-type",
+                "description": "Choose type of CRPD analyses to run. Only valid when passed with --ta-ana-type=crpd (default 'ecb,ucb,resilience')",
+                "value": "not defined",
+                "possible_values": {
+                    "CRPDAnalysisType::ECB": {
+                        "cl_name": "ecb",
+                        "description": "Perform ECB analysis"
+                    },
+                    "CRPDAnalysisType::UCB": {
+                        "cl_name": "ucb",
+                        "description": "Perform UCB analysis"
+                    },
+                    "CRPDAnalysisType::DCUCB": {
+                        "cl_name": "dcucb",
+                        "description": "Perform DC-UCB analysis"
+                    },
+                    "CRPDAnalysisType::RESILIENCE": {
+                        "cl_name": "resilience",
+                        "description": "Perform Resilience analysis"
+                    }
+                }
+            },
+            "AnaType": {
+                "type": "AnalysisType",
+                "cl_name": "ta-ana-type",
+                "description": "Choose the type of analysis to run (default 'timing')",
+                "value": "not defined",
+                "possible_values": {
+                    "AnalysisType::VALANA": {
+                        "cl_name": "value",
+                        "description": "Perform value and address analysis"
+                    },
+                    "AnalysisType::TIMING": {
+                        "cl_name": "timing",
+                        "description": "Compute execution time bound"
+                    },
+                    "AnalysisType::CRPD": {
+                        "cl_name": "crpd",
+                        "description": "Compute cache-related preemption delay (characterisation)"
+                    },
+                    "AnalysisType::L1ICACHE": {
+                        "cl_name": "l1icache",
+                        "description": "Calculate a bound on the number of L1-Instruction Cache hits and misses"
+                    },
+                    "AnalysisType::L1DCACHE": {
+                        "cl_name": "l1dcache",
+                        "description": "Calculate a bound on the number of L1-Data Cache hits and misses"
+                    }
+                }
+            },
+            "MetricsOnWCEP": {
+                "type": "MetricType",
+                "cl_name": "ta-metric-wcep",
+                "description": "Which metrics should be maximised on a worst-case timing path (default none)",
+                "value": "l1dmisses,l1imisses",
+                "possible_values": {
+                    "MetricType::L1DMISSES": {
+                        "cl_name": "l1dmisses",
+                        "description": "L1-Data-Cache misses"
+                    },
+                    "MetricType::L1IMISSES": {
+                        "cl_name": "l1imisses",
+                        "description": "L1-Instruction-Cache misses"
+                    },
+                    "MetricType::BUSACCESSES": {
+                        "cl_name": "busaccesses",
+                        "description": "Accesses to the shared bus"
+                    },
+                    "MetricType::BUSSTORES": {
+                        "cl_name": "busstores",
+                        "description": "Stores to the shared bus"
+                    },
+                    "MetricType::WRITEBACKS": {
+                        "cl_name": "writebacks",
+                        "description": "Writebacks (only makes sense on write-back caches)"
+                    }
+                }
+            },
+            "MetricsToMax": {
+                "type": "MetricType",
+                "cl_name": "ta-metric-max",
+                "description": "Which metrics should be maximised additional to the timing (default none)",
+                "value": "not defined",
+                "possible_values": {
+                    "MetricType::L1DMISSES": {
+                        "cl_name": "l1dmisses",
+                        "description": "L1-Data-Cache misses"
+                    },
+                    "MetricType::L1IMISSES": {
+                        "cl_name": "l1imisses",
+                        "description": "L1-Instruction-Cache misses"
+                    },
+                    "MetricType::BUSACCESSES": {
+                        "cl_name": "busaccesses",
+                        "description": "Accesses to the shared bus"
+                    },
+                    "MetricType::BUSSTORES": {
+                        "cl_name": "busstores",
+                        "description": "Stores to the shared bus"
+                    },
+                    "MetricType::WRITEBACKS": {
+                        "cl_name": "writebacks",
+                        "description": "Writebacks (only makes sense on write-back caches)"
+                    }
+                }
+            },
+            "CompositionalBaseBound": {
+                "type": "InterferenceSource",
+                "cl_name": "ta-compositional-base-bound",
+                "description": "Enables the computation of a compositional base bound. Requires an integrated analysis. (default none)",
+                "value": "not defined",
+                "possible_values": {
+                    "InterferenceSource::DRAMREFRESH": {
+                        "cl_name": "dramrefresh",
+                        "description": "DRAM refreshes"
+                    },
+                    "InterferenceSource::BUSBLOCKING": {
+                        "cl_name": "busblocking",
+                        "description": "Shared bus blocking"
+                    },
+                    "InterferenceSource::ICMPREEMPTION": {
+                        "cl_name": "icmpreemption",
+                        "description": "Instr Cache Misses due to preemption"
+                    },
+                    "InterferenceSource::DCMPREEMPTION": {
+                        "cl_name": "dcmpreemption",
+                        "description": "Data Cache Misses due to preemption"
+                    },
+                    "InterferenceSource::WRITEBACK": {
+                        "cl_name": "writeback",
+                        "description": "Writeback"
+                    }
+                }
+            },
+            "DumpInterferenceResponseCurve": {
+                "type": "InterferenceSource",
+                "cl_name": "ta-dump-interference-response-curve",
+                "description": "Choose for which interference source we want to dump an interference response curve. (default none)",
+                "value": "not defined",
+                "possible_values": {
+                    "InterferenceSource::DRAMREFRESH": {
+                        "cl_name": "dramrefresh",
+                        "description": "DRAM refreshes"
+                    },
+                    "InterferenceSource::BUSBLOCKING": {
+                        "cl_name": "busblocking",
+                        "description": "Shared bus blocking"
+                    },
+                    "InterferenceSource::ICMPREEMPTION": {
+                        "cl_name": "icmpreemption",
+                        "description": "Instr Cache Misses due to preemption"
+                    },
+                    "InterferenceSource::DCMPREEMPTION": {
+                        "cl_name": "dcmpreemption",
+                        "description": "Data Cache Misses due to preemption"
+                    },
+                    "InterferenceSource::WRITEBACK": {
+                        "cl_name": "writeback",
+                        "description": "Writeback"
+                    }
+                }
+            },
+            "CalculateSlopeInterferenceCurve": {
+                "type": "InterferenceSource",
+                "cl_name": "ta-calculate-slope-interference-curve",
+                "description": "Calculate the slope of a linear approximation of the interference response curve if starting in bound without interference. (default none)",
+                "value": "not defined",
+                "possible_values": {
+                    "InterferenceSource::DRAMREFRESH": {
+                        "cl_name": "dramrefresh",
+                        "description": "DRAM refreshes"
+                    },
+                    "InterferenceSource::BUSBLOCKING": {
+                        "cl_name": "busblocking",
+                        "description": "Shared bus blocking"
+                    },
+                    "InterferenceSource::ICMPREEMPTION": {
+                        "cl_name": "icmpreemption",
+                        "description": "Instr Cache Misses due to preemption"
+                    },
+                    "InterferenceSource::DCMPREEMPTION": {
+                        "cl_name": "dcmpreemption",
+                        "description": "Data Cache Misses due to preemption"
+                    },
+                    "InterferenceSource::WRITEBACK": {
+                        "cl_name": "writeback",
+                        "description": "Writeback"
+                    }
+                }
+            }
+        },
+        "lists": {
+            "ManualLoopBounds": "filled automticaly by test framework"
+        }
+    },
+    "ContextSensitivityCat": {
+        "description": "1. Context Sensitivity Options",
+        "options": {
+            "NumberCalleeTokens": {
+                "type": "int",
+                "cl_name": "ta-num-callee-tokens",
+                "description": "The maximal number of callee tokens in contexts that are distinguished during trace partitioning upon calls. -1 indicates unlimited length. Default 0.",
+                "value": "0",
+                "default": "0"
+            },
+            "NumberCallsiteTokens": {
+                "type": "int",
+                "cl_name": "ta-num-callsite-tokens",
+                "description": "The maximal number of callsite tokens in contexts that are distinguished during trace partitioning upon calls. -1 indicates unlimited length. Default 1.",
+                "value": "1",
+                "default": "1"
+            },
+            "NumberLoopTokens": {
+                "type": "int",
+                "cl_name": "ta-num-loop-tokens",
+                "description": "The maximal number of loop-related tokens (LoopIter, LoopPeel) in contexts that are distinguished during trace partitioning upon calls. -1 indicates unlimited length. Default 0.",
+                "value": "0",
+                "default": "0"
+            },
+            "LoopPeel": {
+                "type": "unsigned",
+                "cl_name": "ta-loop-peel",
+                "description": "The number of initial loop iterations to distinguish (peel) during trace partitioning",
+                "value": "1",
+                "default": "1"
+            }
+        },
+        "bits": {},
+        "lists": {}
+    },
+    "HardwareDescrCat": {
+        "description": "2. Hardware Platform Configuration Options",
+        "options": {
+            "MuArchType": {
+                "type": "MicroArchitecturalType",
+                "cl_name": "ta-muarch-type",
+                "description": "Choose the microarchitecture to analyse (default 'fixedlatency')",
+                "value": "inorder",
+                "default": "fixedlatency",
+                "possible_values": {
+                    "MicroArchitecturalType::FIXEDLATENCY": {
+                        "cl_name": "fixedlatency",
+                        "description": "Pipeline with fixed latency per instruction"
+                    },
+                    "MicroArchitecturalType::PRET": {
+                        "cl_name": "pret",
+                        "description": "Single thread of a four-way thread-interleaved PRET pipeline"
+                    },
+                    "MicroArchitecturalType::INORDER": {
+                        "cl_name": "inorder",
+                        "description": "Simple in-order 5-stage pipeline"
+                    },
+                    "MicroArchitecturalType::STRICTINORDER": {
+                        "cl_name": "strictlyinorder",
+                        "description": "Strictly in-order 5-stage pipeline"
+                    },
+                    "MicroArchitecturalType::OUTOFORDER": {
+                        "cl_name": "outoforder",
+                        "description": "Out-of-order pipeline"
+                    }
+                }
+            },
+            "MemTopType": {
+                "type": "MemoryTopologyType",
+                "cl_name": "ta-memory-type",
+                "description": "Choose the memory topology used in microarchitectural analysis (default 'single')",
+                "value": "separatecaches",
+                "default": "single",
+                "possible_values": {
+                    "MemoryTopologyType::NONE": {
+                        "cl_name": "none",
+                        "description": "No external memory (only valid for fixed-latency pipeline"
+                    },
+                    "MemoryTopologyType::SINGLEMEM": {
+                        "cl_name": "single",
+                        "description": "One unified single (potentially shared) background memory"
+                    },
+                    "MemoryTopologyType::SEPARATECACHES": {
+                        "cl_name": "separatecaches",
+                        "description": "Separate instruction and data caches in front of unified background memory"
+                    },
+                    "MemoryTopologyType::PRIVINSTRSPMDATASHARED": {
+                        "cl_name": "priv-instr-spm-data-shared",
+                        "description": "Private instruction SPM, potentially shared data memory."
+                    }
+                }
+            },
+            "SharedBus": {
+                "type": "SharedBusType",
+                "cl_name": "ta-shared-bus",
+                "description": "Select which type of shared bus is assumed.",
+                "value": "none",
+                "default": "none",
+                "possible_values": {
+                    "SharedBusType::NONE": {
+                        "cl_name": "none",
+                        "description": "Dedicated bus: each access request is granted immediately."
+                    },
+                    "SharedBusType::ROUNDROBIN": {
+                        "cl_name": "roundRobin",
+                        "description": "Shared bus with Round-Robin arbitration."
+                    }
+                }
+            },
+            "UnblockStores": {
+                "type": "bool",
+                "cl_name": "ta-unblock-stores",
+                "description": "Enables unblocking of stores, i.e. they finish directly and do not wait for background memory to complete. Default disabled.",
+                "value": "false",
+                "default": "false"
+            },
+            "BackgroundMemoryType": {
+                "type": "BgMemType",
+                "cl_name": "ta-bgmem-type",
+                "description": "Choose the type of background memory to use (default 'sram')",
+                "value": "sram",
+                "default": "sram",
+                "possible_values": {
+                    "BgMemType::SRAM": {
+                        "cl_name": "sram",
+                        "description": "Fixed latency SRAM background memory"
+                    },
+                    "BgMemType::SIMPLEDRAM": {
+                        "cl_name": "simpledram",
+                        "description": "DRAM background memory with simple controller. Always closed-rows with fixed access latency. Refreshes in fixed intervals"
+                    }
+                }
+            },
+            "Latency": {
+                "type": "unsigned",
+                "cl_name": "ta-mem-latency",
+                "description": "The latency of the background memory. (default '9', i.e. transferring a single word takes 10 cycles)",
+                "value": "9",
+                "default": "9"
+            },
+            "PerWordLatency": {
+                "type": "unsigned",
+                "cl_name": "ta-mem-per-word-latency",
+                "description": "The additional latency of the background memory for each transferred word. (default '1')",
+                "value": "1",
+                "default": "1"
+            },
+            "DRAMRefreshLatency": {
+                "type": "unsigned",
+                "cl_name": "ta-dram-refresh-latency",
+                "description": "The latency of one refresh of the DRAM background memory. Option only applies to DRAM background memory. (default '7')",
+                "value": "7",
+                "default": "7"
+            },
+            "NumConcurrentCores": {
+                "type": "unsigned",
+                "cl_name": "ta-num-concurrent-cores",
+                "description": "The number of concurrent processor cores, only relevant for shared memory (default 0)",
+                "value": "0",
+                "default": "0"
+            }
+        },
+        "bits": {
+            "StallOnLocalWorstType": {
+                "type": "LocalWorstCaseType",
+                "cl_name": "ta-stall-on",
+                "description": "Choose on which local worst cases the pipeline should stall. (Default None)",
+                "value": "not defined",
+                "possible_values": {
+                    "LocalWorstCaseType::DCMISS": {
+                        "cl_name": "dcmiss",
+                        "description": "Data cache miss"
+                    },
+                    "LocalWorstCaseType::DRAMREFRESH": {
+                        "cl_name": "dramrefresh",
+                        "description": "DRAM refresh"
+                    },
+                    "LocalWorstCaseType::BUSBLOCKING": {
+                        "cl_name": "busblocking",
+                        "description": "Blocking cycles on the shared bus"
+                    }
+                }
+            }
+        },
+        "lists": {}
+    },
+    "CacheConfigCat": {
+        "description": "3. Cache Configuration",
+        "options": {
+            "InstrCacheReplPolType": {
+                "type": "CacheReplPolicyType",
+                "cl_name": "ta-icache-replpol",
+                "description": "Choose which replacement policy should be used for the instruction cache. (Default: LRU)",
+                "value": "lru",
+                "default": "lru",
+                "possible_values": {
+                    "CacheReplPolicyType::LRU": {
+                        "cl_name": "lru",
+                        "description": "Least-recently-used policy"
+                    },
+                    "CacheReplPolicyType::FIFO": {
+                        "cl_name": "fifo",
+                        "description": "First-in First-out policy"
+                    },
+                    "CacheReplPolicyType::ALHIT": {
+                        "cl_name": "alwayshit",
+                        "description": "Always Hit cache (i.e. preloaded scratchpad)"
+                    },
+                    "CacheReplPolicyType::ALMISS": {
+                        "cl_name": "alwaysmiss",
+                        "description": "Always Miss cache (i.e. no cache)"
+                    },
+                    "CacheReplPolicyType::QLRU": {
+                        "cl_name": "qlru",
+                        "description": "Quad-adge-lru policy"
+                    }
+                }
+            },
+            "Ilinesize": {
+                "type": "unsigned",
+                "cl_name": "ta-icache-linesize",
+                "description": "The linesize of the instruction cache in bytes. The default is 16",
+                "value": "16",
+                "default": "16"
+            },
+            "Iassoc": {
+                "type": "unsigned",
+                "cl_name": "ta-icache-assoc",
+                "description": "The associativity of the instruction cache. The default is 2",
+                "value": "4",
+                "default": "2"
+            },
+            "Insets": {
+                "type": "unsigned",
+                "cl_name": "ta-icache-nsets",
+                "description": "The number of cache sets of the instruction cache. The default is 32",
+                "value": "32",
+                "default": "32"
+            },
+            "DataCacheReplPolType": {
+                "type": "CacheReplPolicyType",
+                "cl_name": "ta-dcache-replpol",
+                "description": "Choose which replacement policy should be used for the data cache. (Default: LRU)",
+                "value": "lru",
+                "default": "lru",
+                "possible_values": {
+                    "CacheReplPolicyType::LRU": {
+                        "cl_name": "lru",
+                        "description": "Least-recently-used policy"
+                    },
+                    "CacheReplPolicyType::FIFO": {
+                        "cl_name": "fifo",
+                        "description": "First-in First-out policy"
+                    },
+                    "CacheReplPolicyType::ALHIT": {
+                        "cl_name": "alwayshit",
+                        "description": "Always Hit cache (i.e. preloaded scratchpad)"
+                    },
+                    "CacheReplPolicyType::ALMISS": {
+                        "cl_name": "alwaysmiss",
+                        "description": "Always Miss cache (i.e. no cache)"
+                    },
+                    "CacheReplPolicyType::QLRU": {
+                        "cl_name": "qlru",
+                        "description": "Quad-adge-lru policy"
+                    }
+                }
+            },
+            "Dlinesize": {
+                "type": "unsigned",
+                "cl_name": "ta-dcache-linesize",
+                "description": "The linesize of the data cache in bytes. The default is 16",
+                "value": "16",
+                "default": "16"
+            },
+            "Dassoc": {
+                "type": "unsigned",
+                "cl_name": "ta-dcache-assoc",
+                "description": "The associativity of the data cache. The default is 2",
+                "value": "4",
+                "default": "2"
+            },
+            "Dnsets": {
+                "type": "unsigned",
+                "cl_name": "ta-dcache-nsets",
+                "description": "The number of cache sets of the data cache. The default is 32",
+                "value": "32",
+                "default": "32"
+            },
+            "DataCacheWriteBack": {
+                "type": "bool",
+                "cl_name": "ta-dcache-write-back",
+                "description": "Enables write-back mode of the cache. The default is write-through (false)",
+                "value": "false",
+                "default": "false"
+            },
+            "DataCacheWriteAllocate": {
+                "type": "bool",
+                "cl_name": "ta-dcache-write-allocate",
+                "description": "Enables write-allocate mode of the cache. The default is =false to use write-non-allocate mode",
+                "value": "false",
+                "default": "false"
+            }
+        },
+        "bits": {},
+        "lists": {}
+    },
+    "WritebackCat": {
+        "description": "4. Writeback Analysis",
+        "options": {
+            "AssumeCleanCache": {
+                "type": "bool",
+                "cl_name": "ta-assume-clean-cache",
+                "description": "Assumes an initially clean cache in the writeback analyses (default:true)",
+                "value": "true",
+                "default": "true"
+            },
+            "WBBound": {
+                "type": "WBBoundType",
+                "cl_name": "ta-wb-bound",
+                "description": "Selects the bound enforced on the writebacks in the program. There is no reason to change this except for evaluation purposes (default:dfs)",
+                "value": "dfs",
+                "default": "dfs",
+                "possible_values": {
+                    "WBBoundType::NONE": {
+                        "cl_name": "none",
+                        "description": "Do not bound the number of writebacks (rely on Dirtiness analysis only)"
+                    },
+                    "WBBoundType::STORE": {
+                        "cl_name": "store",
+                        "description": "Bound the number of writebacks by the number of stores in the program."
+                    },
+                    "WBBoundType::DIRTIFYING_STORE": {
+                        "cl_name": "dfs",
+                        "description": "Bound the number of writebacks by the number of dirtifying stores. If DirtinessAnalysis is disabled, this falls back to \\"
+                    }
+                }
+            },
+            "AnalyseDirtiness": {
+                "type": "bool",
+                "cl_name": "ta-dirtiness-analysis",
+                "description": "Toggles the dirtiness analysis (default: on)",
+                "value": "true",
+                "default": "true"
+            },
+            "StaticallyRefuteWritebacks": {
+                "type": "bool",
+                "cl_name": "ta-statically-refute-writebacks",
+                "description": "Whether to use the may-dirtyness analysis to refute write backs (default: true)",
+                "value": "true",
+                "default": "true"
+            },
+            "DFSPersistence": {
+                "type": "bool",
+                "cl_name": "ta-dfs-persistence",
+                "description": "Whether to emit dfs-persistence constraints (default: true)",
+                "value": "true",
+                "default": "true"
+            }
+        },
+        "bits": {},
+        "lists": {}
+    },
+    "ArrayCat": {
+        "description": "5. Array-aware Cache Analysis",
+        "options": {
+            "ArrayAnalysis": {
+                "type": "bool",
+                "cl_name": "ta-array-analysis",
+                "description": "Toggles the array-aware analysis (default: off)",
+                "value": "false",
+                "default": "false"
+            },
+            "ArrayMustAnalysis": {
+                "type": "ArrayMustAnaType",
+                "cl_name": "ta-array-must",
+                "description": "Chooses the array extension for the MUST analysis (default: none, since it might be expensive)",
+                "value": "none",
+                "default": "none",
+                "possible_values": {
+                    "ArrayMustAnaType::NONE": {
+                        "cl_name": "none",
+                        "description": "No special datastructure handling"
+                    },
+                    "ArrayMustAnaType::CONFLICT_SET_INTERSECT": {
+                        "cl_name": "conflict-set-intersect",
+                        "description": "Simple per-block conflict sets. Choose intersection on join"
+                    },
+                    "ArrayMustAnaType::CONFLICT_SET_UNION": {
+                        "cl_name": "conflict-set-union",
+                        "description": "Simple per-block conflict sets. Choose union on join"
+                    },
+                    "ArrayMustAnaType::CONFLICT_POWERSET": {
+                        "cl_name": "conflict-powerset",
+                        "description": "Most powerful analysis: One bound per conflictset per block"
+                    }
+                }
+            },
+            "ArrayPersistenceAnalysis": {
+                "type": "ArrayPersistenceAnaType",
+                "cl_name": "ta-array-persis",
+                "description": "Chooses the array extension for the persistence analysis (default: none)",
+                "value": "none",
+                "default": "none",
+                "possible_values": {
+                    "ArrayPersistenceAnaType::NONE": {
+                        "cl_name": "none",
+                        "description": "No special datastructure handling"
+                    },
+                    "ArrayPersistenceAnaType::SETWISE": {
+                        "cl_name": "setwise",
+                        "description": "Only relevant for elementwise persistence: Run a setwise persistence in parallel in an attempt to prove array accesses persistent"
+                    }
+                }
+            }
+        },
+        "bits": {},
+        "lists": {}
+    },
+    "CoRunnerSensitiveCat": {
+        "description": "6. Multi-Core Corunner-sensitive Analysis",
+        "options": {
+            "CoRunnerSensitive": {
+                "type": "bool",
+                "cl_name": "ta-co-runner-sensitive",
+                "description": "Enables the co-runner-sensitive analysis. By default, is is disabled (false).",
+                "value": "false",
+                "default": "false"
+            },
+            "ConcAccCycBounds": {
+                "type": "std::string",
+                "cl_name": "ta-conc-acc-cyc-bounds",
+                "description": "Expects a list of natural numbers with semicolon as delimeter. The number of elements in the list must be a multiple of -ta-num-concurrent-cores and must not be 0.",
+                "value": "",
+                "default": ""
+            },
+            "BlockingJoinablePartitionSize": {
+                "type": "unsigned",
+                "cl_name": "ta-blocking-joinable-partition-size",
+                "description": "Size of the partitions that are used to decide if two lower blocking bounds should be joined. Only has an effect in combination with -ta-shared-memory-blocking-type=roundrobin+UBconcurrentaccesscycles. By default, all lower blocking bounds are joined. A value of 1 means only join identical bounds. A value of X means only join bounds that result in the same number if they are both integer divided by X.",
+                "value": "0",
+                "default": "0"
+            },
+            "SelectedArrivalCurveCalculationMethod": {
+                "type": "ArrivalCurveCalculationMethod",
+                "cl_name": "ta-arrival-curve-calculation-method",
+                "description": "Method used for the calculation of the arrival curve values used in co-runner-sensitive analysis. (default 'ilpbased')",
+                "value": "ilpbased",
+                "default": "ilpbased",
+                "possible_values": {
+                    "ArrivalCurveCalculationMethod::PROGRAM_GRANULARITY": {
+                        "cl_name": "programGranularity",
+                        "description": "Based on a minimum period and an upper bound on the number of accesses per program run. (potentially less precise)"
+                    },
+                    "ArrivalCurveCalculationMethod::ILPBASED": {
+                        "cl_name": "ilpbased",
+                        "description": "Based on an ILP implicit path enumeration."
+                    }
+                }
+            },
+            "ProgramPeriod": {
+                "type": "unsigned",
+                "cl_name": "ta-program-period",
+                "description": "How many cycles at least have to pass between two starts of the program under a periodic scheduling. The default value 0 means that no periodic scheduling is assumed to lower bound the time between two program starts.",
+                "value": "0",
+                "default": "0"
+            },
+            "ProgramPeriodRel": {
+                "type": "double",
+                "cl_name": "ta-program-period-rel",
+                "description": "value >= 1 means period is value * wcetAssumingMaxInterference. value < 1 means period is wcetAssumingNoInterference + value * (wcetAssumingMaxInterference - wcetAssumingNoInterference). Negative factor values are OK. If the resulting absolute period would be negative, it is assumed as 0. If the relative period is specified, it overwrites a possible absolute period.",
+                "value": "not defined",
+                "default": "not defined"
+            },
+            "AccessCyclesJoinablePartitionSize": {
+                "type": "unsigned",
+                "cl_name": "ta-access-cycles-joinable-partition-size",
+                "description": "Size of the partitions that are used to decide if two upper bounds on the number of access cycles should be joined. Only has an effect for the arrival curve calculation. By default, all bounds are joined. A value of 1 means only join identical bounds. A value of X means only join bounds that result in the same number if they are both integer divided by X.",
+                "value": "0",
+                "default": "0"
+            },
+            "ProgramPeriodSubpathMethod": {
+                "type": "bool",
+                "cl_name": "ta-program-period-subpath-method",
+                "description": "Use the subpath method for more precision when taking into account the program period.",
+                "value": "false",
+                "default": "false"
+            },
+            "ArrivalCurveIlpTimeLimit": {
+                "type": "double",
+                "cl_name": "ta-arrival-curve-ilp-time-limit",
+                "description": "The time limit in seconds for one arrival curve value calculation via ILP. 0.0 is the default value. 0.0 means there is no time limit. Note that we strongly recommend using a time limit for the calculation of arrival curve values as it is significantly more complex than the calculation of per-execution-run event bounds.",
+                "value": "0.0",
+                "default": "0.0"
+            },
+            "UntilIterationMeasurement": {
+                "type": "int",
+                "cl_name": "ta-until-iteration-measurement",
+                "description": "Perform dedicated measurements from the start until the end of the iteration for as many iterations as this parameter states. Note that there is also an iteration 0. A negative value disables this dedicated measurements. This parameter is ignored in co-runner-insensitive analysis.",
+                "value": "-1",
+                "default": "-1"
+            },
+            "ArrivalCurveLoopGetInnerEdgesMethod": {
+                "type": "GetEdges_method",
+                "cl_name": "ta-arrival-curve-loop-get-inner-edges-method",
+                "description": "Which method to use to detect the inner edges of loops in the calculation of values on an arrival curve. (default 'insideProgramRuns')",
+                "value": "insideProgramRuns",
+                "default": "insideProgramRuns",
+                "possible_values": {
+                    "GetEdges_method::all": {
+                        "cl_name": "all",
+                        "description": "all"
+                    },
+                    "GetEdges_method::insideProgramRuns": {
+                        "cl_name": "insideProgramRuns",
+                        "description": "insideProgramRuns"
+                    },
+                    "GetEdges_method::betweenInOutReachableSimple": {
+                        "cl_name": "betweenInOutReachableSimple",
+                        "description": "betweenInOutReachableSimple"
+                    },
+                    "GetEdges_method::betweenInOutReachableSimplePlus": {
+                        "cl_name": "betweenInOutReachableSimplePlus",
+                        "description": "betweenInOutReachableSimplePlus"
+                    },
+                    "GetEdges_method::betweenInOutReachableDetailed": {
+                        "cl_name": "betweenInOutReachableDetailed",
+                        "description": "betweenInOutReachableDetailed"
+                    }
+                }
+            },
+            "ArrivalCurveCallSiteGetInnerEdgesMethod": {
+                "type": "GetEdges_method",
+                "cl_name": "ta-arrival-curve-call-site-get-inner-edges-method",
+                "description": "Which method to use to detect the inner edges of call sites in the calculation of values on an arrival curve. (default 'insideProgramRuns')",
+                "value": "insideProgramRuns",
+                "default": "insideProgramRuns",
+                "possible_values": {
+                    "GetEdges_method::all": {
+                        "cl_name": "all",
+                        "description": "all"
+                    },
+                    "GetEdges_method::insideProgramRuns": {
+                        "cl_name": "insideProgramRuns",
+                        "description": "insideProgramRuns"
+                    },
+                    "GetEdges_method::betweenInOutReachableSimple": {
+                        "cl_name": "betweenInOutReachableSimple",
+                        "description": "betweenInOutReachableSimple"
+                    },
+                    "GetEdges_method::betweenInOutReachableSimplePlus": {
+                        "cl_name": "betweenInOutReachableSimplePlus",
+                        "description": "betweenInOutReachableSimplePlus"
+                    },
+                    "GetEdges_method::betweenInOutReachableDetailed": {
+                        "cl_name": "betweenInOutReachableDetailed",
+                        "description": "betweenInOutReachableDetailed"
+                    }
+                }
+            },
+            "CoRunnerSensitiveNoWcetBound": {
+                "type": "bool",
+                "cl_name": "ta-co-runner-sensitive-no-wcet-bound",
+                "description": "Do not perform a WCET bound calculation in co-runner-sensitive analysis. A value true is not allowed if a relative period is specified. (default false)",
+                "value": "false",
+                "default": "false"
+            },
+            "CoRunnerSensitiveNoArrivalCurveValues": {
+                "type": "bool",
+                "cl_name": "ta-co-runner-sensitive-no-arrival-curve-values",
+                "description": "Do not perform an arrival curve value calculation in co-runner-sensitive analysis. (default false)",
+                "value": "false",
+                "default": "false"
+            },
+            "CoRunnerSensitiveAnalysisFixedPointType": {
+                "type": "FixedPointType",
+                "cl_name": "ta-co-runner-sensitive-analysis-fixed-point-type",
+                "description": "Determines which type of fixed point the iterative co-runner-sensitive analysis pursues (default 'greatest')",
+                "value": "greatest",
+                "default": "greatest",
+                "possible_values": {
+                    "FixedPointType::LEAST": {
+                        "cl_name": "least",
+                        "description": "Obtain least fixed point."
+                    },
+                    "FixedPointType::GREATEST": {
+                        "cl_name": "greatest",
+                        "description": "Obtain greatest fixed point."
+                    }
+                }
+            },
+            "ProgramPeriodRelEvalWrtWcetIgnoringInterference": {
+                "type": "bool",
+                "cl_name": "ta-program-period-rel-eval-wrt-wcet-ignoring-interference",
+                "description": "If this is true, the relative period is multiplied with a wcet bound ignoring the interference to obtain the absolute period.",
+                "value": "false",
+                "default": "false"
+            },
+            "ArrivalCurveIlpObjective": {
+                "type": "ArrivalCurveIlpObjectiveType",
+                "cl_name": "ta-arrival-curve-ilp-objective",
+                "description": "Use one of two orthogonal objectives. Or use a combined version that is at least as precise as each variant, but potentially more precise than each one. (default 'variant1')",
+                "value": "variant1",
+                "default": "variant1",
+                "possible_values": {
+                    "ArrivalCurveIlpObjectiveType::VARIANT1": {
+                        "cl_name": "variant1",
+                        "description": "Sum up upper bound on event occurrences for each edge."
+                    },
+                    "ArrivalCurveIlpObjectiveType::VARIANT2": {
+                        "cl_name": "variant2",
+                        "description": "Sum up upper bound on event occurrences for each edge that is not first or the last of the path. For every remaining clock cycle of the time window, assume an event."
+                    },
+                    "ArrivalCurveIlpObjectiveType::COMBINED": {
+                        "cl_name": "combined",
+                        "description": "For each ILP valuation, use the minimum of above two variants as objective."
+                    }
+                }
+            },
+            "CoRunnerSensitiveDumpedBlockedCyclesScaledToAccesses": {
+                "type": "bool",
+                "cl_name": "ta-co-runner-sensitive-dumped-blocked-cycles-scaled-to-accesses",
+                "description": "Dump the impact of the number of concurrently interfering accesses on the WCET bound instead of the concurrently interfering access cycles (default false).",
+                "value": "false",
+                "default": "false"
+            }
+        },
+        "bits": {},
+        "lists": {}
+    }
+}

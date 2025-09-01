@@ -1,0 +1,13 @@
+{
+    "max concurrent experiments":{
+        "value": 10,
+        "description":"Limits the number of concurrently executed experiments",
+        "recommendation": "Each experiment runs on not more then one logical core. We recommend a value a few logical cores less then your system has. There are experiments that can require more than 20GB of Storage while running, if you have limited ssd space lower this value accordingly"
+    }, 
+    "reduce output":{
+        "value": true,
+        "description":"If active ilp models, micro architecture graphs and other output of experiments that is not valid for our analysis is deleted immediately after the experiment to reduce storage space",
+        "recommendation": "We recommend to only deactivated this for debugging single experiments"
+    } 
+
+}

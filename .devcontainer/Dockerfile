@@ -12,9 +12,10 @@ RUN apt-get update --fix-missing && export DEBIAN_FRONTEND=noninteractive \
         lldb gcc gdb cmake make ninja-build libboost-all-dev git clangd \
         htop wget fish zsh lld time parallel lp-solve liblpsolve55-dev \
         icecc icecream-sundae libcolamd2 clang-tidy gcc-multilib \
-        build-essential ccache python3-pip
+        build-essential ccache python3-pip universal-ctags
 
 RUN pip3 install numpy
+RUN pip3 install pipenv
 
 
 # Set environment variables

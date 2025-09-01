@@ -1,0 +1,8 @@
+{
+    "./parse_loop_anno_configs/gen_LoopAnno_Arm_NotOptimized_HardFloat.json": true,
+    "./parse_loop_anno_configs/gen_LoopAnno_Arm_Optimized_HardFloat.json": true,
+    "./parse_loop_anno_configs/gen_LoopAnno_RiscV_Optimized_HardFloat.json": true,
+    "./parse_loop_anno_configs/gen_LoopAnno_RiscV_NotOptimized_HardFloat.json": true,
+    "./parse_loop_anno_configs/gen_LoopAnno_RiscV_NotOptimized_SoftFloat.json": true,
+    "./parse_loop_anno_configs/gen_LoopAnno_Arm_NotOptimized_SoftFloat.json": true
+}
