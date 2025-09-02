@@ -58,17 +58,19 @@ ninja -j [#CPUs] llvmta
 ![alt text](dependencies/img/build.gif)
 
 ## Using LLVMTA
-This section showcases how to use LLVMTA on a simple test case of a nested loop example. Make sure LLVMTA is compiled and in your $PATH variable.
+This section showcases how to use LLVMTA on a simple test case of a nested loop example. Make sure LLVMTA is compiled.
 
-1.) Change into the testcases folder.
+1.) Change into the `testcases/batch_testing` folder.
 ```
-cd testcases
+cd testcases/batch_testing
 ```
-2.) Run LLVMTA on the benchmark using the script
+2.) Run LLVMTA on the benchmark using the batch testing tool
 ```
-./runTestcase loopexamples/nested
+./batch_testing.py run_single -b ../Benchmarks/loopexamples/nested/ -e experiment_configs/defaults/llvmta_default.json
 ```
-All test cases are in the Benchmarks folder and only their relative path has to be handed. The full path for the command above ist "testcases/Benchmarks/loopexamples/nested", keep this in mind while using the script.
+All test cases are in the Benchmarks folder, please provide the path to the folder containing the .c file of the benchmark. Additional includes can be given with the -i option.
+The `experiment_configs/defaults/llvmta_default.json` file specifies the options provided to LLVMTA (e.g. cache sizes).
+For more details on the batch testing tool see `testcases/batch_testing/docu/Home.md` 
 
 ## Using Gurobi
 

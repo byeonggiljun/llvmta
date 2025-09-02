@@ -40,21 +40,3 @@ Two defaults are provided in `llvmta/testcases/batch_testing/experiment_configs/
 The batch testing tool can create these two defaults from the llvmta help page. This is only necessary if the options llvmta offers change.
 See `./batch_testing.py gen -h` for more details on how to do this generation.
 
-# RTAS experiment configs
-For our rtas paper we used the `rtas_default.json` config and changed the following options: 
-- InstrCachePersType
-- DataCachePersType
-- CompetitivenessTypes
-- DataCacheReplPolType
-- InstrCacheReplPolType
-- Iassoc
-- Dassoc
-- Insets
-- Dnsets
-
-All experiment configs we used can be found in `llvmta/testcases/batch_testing/experiment_configs/rtas2025_test`
-
-The naming we used follows: `<replacement policy>_<analysis>_k<associativity>_s<number of cache sets>.json`  
-
-
-

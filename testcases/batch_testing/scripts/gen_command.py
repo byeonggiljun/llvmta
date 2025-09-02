@@ -37,6 +37,8 @@ def gen_command_part(exp_conf_file,overrides):
     conf = json.load(file)
     file.close()
      
+    always_use_options = ['ta-memory-type','ta-muarch-type']
+
     # llvmta options 
     for cat in conf:
         if(cat!='General'):
@@ -44,7 +46,7 @@ def gen_command_part(exp_conf_file,overrides):
                 opt=conf[cat]['options'][opt_name]
                 if(opt['cl_name'] in overrides):
                     command = f"{command} --{opt['cl_name']}={overrides[opt['cl_name']]}"
-                elif((opt['value']!= "not defined" and opt['value']!= "")and opt['value']!= opt['default']):
+                elif((opt['value']!= "not defined" and opt['value']!= "")and (opt['value']!= opt['default'] or opt['cl_name'] in always_use_options)):
                     command = f"{command} --{opt['cl_name']}={opt['value']}"
             for opt_name in conf[cat]['bits']:
                 opt=conf[cat]['bits'][opt_name]

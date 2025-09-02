@@ -24,7 +24,7 @@
             ]
         },
         "standardif": {
-            "enable": false,
+            "enable": true,
             "path": "../Benchmarks/dtrees/standardif",
             "code_files": [
                 "../Benchmarks/dtrees/standardif/StandardIfTree.c"
@@ -38,7 +38,7 @@
             ]
         },
         "standardifrf": {
-            "enable": false,
+            "enable": true,
             "path": "../Benchmarks/dtrees/standardifrf",
             "code_files": [
                 "../Benchmarks/dtrees/standardifrf/StandardIfTree.c"

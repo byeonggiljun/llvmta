@@ -51,9 +51,8 @@ In the following example only bench1 and bench3 are used for analysis
 
 
 ## Examples
-Examples for TACLeBench can be found in 
-`llvmta/testcases/batch_testing/benchmar_configs`
-If the taclebench folder is in `llvmta/testcases/Benchmarks` they are ready to use. You can copy and modify them to your needs. The `taclebench.json` file has the benchmarks we used for the rtas paper enabled.
+An examples for all provided benchmarks can be found in 
+`llvmta/testcases/batch_testing/benchmark_configs/bench_select_conf.json`
 
 
 ## Generation

@@ -137,7 +137,7 @@
                 "type": "bool",
                 "cl_name": "ta-strict",
                 "description": "Enables the strict mode: assert when unknown situation arises (default true)",
-                "value": "true",
+                "value": "false",
                 "default": "true"
             },
             "AnaInfoPol": {
@@ -621,7 +621,7 @@
                 "type": "MicroArchitecturalType",
                 "cl_name": "ta-muarch-type",
                 "description": "Choose the microarchitecture to analyse (default 'fixedlatency')",
-                "value": "fixedlatency",
+                "value": "inorder",
                 "default": "fixedlatency",
                 "possible_values": {
                     "MicroArchitecturalType::FIXEDLATENCY": {
@@ -650,7 +650,7 @@
                 "type": "MemoryTopologyType",
                 "cl_name": "ta-memory-type",
                 "description": "Choose the memory topology used in microarchitectural analysis (default 'single')",
-                "value": "single",
+                "value": "separatecaches",
                 "default": "single",
                 "possible_values": {
                     "MemoryTopologyType::NONE": {

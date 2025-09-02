@@ -29,12 +29,9 @@ The `./batch_testing.py run` program takes the following arguments:
 - `-m, --multithreading`  Activates the execution of more than one benchmark at a time
 
 ### Example:
-The following command executes all tests from our rtas paper:
+The following command executes all tests on the llvmta default configuration:
 ```
-./batch_testing.py run -s system_config.json \
--b benchmark_configs/taclebench.json \
--e experiment_selection_configs/rtas_tests.json \
--f results/ -m
+ ./batch_testing.py run -s system_config.json -b benchmark_configs/bench_select_conf.json -e experiment_selection_configs/llvmta_default_only.json -f results/ -m
 ```
 
 ## Functionality and additional notes
